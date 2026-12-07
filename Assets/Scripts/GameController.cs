@@ -13,8 +13,7 @@ public class GameController : MonoBehaviour
     public GameObject wheelScreen;
     public bool paused;
     public bool inWheel;
-    private AudioSource aud;
-    private Coroutine currentMusic;
+    public AudioSource aud;
 
     void Awake()
     {
@@ -33,32 +32,6 @@ public class GameController : MonoBehaviour
         }
         if (Input.GetKeyDown(KeyCode.H))
             OpenWheelScreen();
-        /* if (!aud.isPlaying && currentMusic == null && !chasing)
-            currentMusic = StartCoroutine(ChangeSong(shuffledSongs[UnityEngine.Random.Range(0, shuffledSongs.Length)])); */
-    }
-    public IEnumerator ChangeSong(AudioClip songToSwitchTo, bool useTransitions = true)
-    {
-        if (useTransitions)
-        {
-            while (aud.volume > 0)
-            {
-                aud.volume -= 0.1f;
-                yield return new WaitForSeconds(0.1f);
-            }
-            aud.volume = 0;
-        }
-        aud.clip = songToSwitchTo;
-        aud.Play();
-        if (useTransitions)
-        {
-            while (aud.volume < 1)
-            {
-                aud.volume += 0.1f;
-                yield return new WaitForSeconds(0.1f);
-            }
-            aud.volume = 1;
-        }
-        currentMusic = null;
     }
     public void OpenWheelScreen()
     {

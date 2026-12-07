@@ -1,0 +1,172 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &3257594134236730110
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6556645990361458430}
+  - component: {fileID: 2498696653867603351}
+  m_Layer: 0
+  m_Name: Global Volume
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6556645990361458430
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3257594134236730110}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2378970860509720378}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2498696653867603351
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3257594134236730110}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 172515602e62fb746b5d573b38a5fe58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_IsGlobal: 1
+  priority: 0
+  blendDistance: 0
+  weight: 1
+  sharedProfile: {fileID: 11400000, guid: c01ceac799b709c44b6b76b704de4b47, type: 2}
+--- !u!1 &6412286888018976724
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2378970860509720378}
+  - component: {fileID: 2253414587467672099}
+  - component: {fileID: 7955104739121746261}
+  - component: {fileID: 897019541921368474}
+  - component: {fileID: 1106650527917739533}
+  m_Layer: 0
+  m_Name: EventSystem
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2378970860509720378
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6412286888018976724}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 6556645990361458430}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2253414587467672099
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6412286888018976724}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 76c392e42b5098c458856cdf6ecaaaa1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.EventSystem
+  m_FirstSelected: {fileID: 0}
+  m_sendNavigationEvents: 1
+  m_DragThreshold: 10
+--- !u!114 &7955104739121746261
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6412286888018976724}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f231c4fb786f3946a6b90b886c48677, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.StandaloneInputModule
+  m_SendPointerHoverToParent: 1
+  m_HorizontalAxis: Horizontal
+  m_VerticalAxis: Vertical
+  m_SubmitButton: Submit
+  m_CancelButton: Cancel
+  m_InputActionsPerSecond: 10
+  m_RepeatDelay: 0.5
+  m_ForceModuleActive: 0
+--- !u!114 &897019541921368474
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6412286888018976724}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a25e77f904f0014cb136e06681b3ceb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameController
+  pauseScreen: {fileID: 0}
+  wheelScreen: {fileID: 0}
+  paused: 0
+  inWheel: 0
+--- !u!114 &1106650527917739533
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6412286888018976724}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d571baaee89c1214792fbdcba66cb888, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AbilityManagement
+  allAbilities:
+  - {fileID: 11400000, guid: 401d6d8acb172764d819ba21d3d255c0, type: 2}
+  - {fileID: 11400000, guid: 9ef2d31d65532a24798249390eaf6e4c, type: 2}
+  - {fileID: 11400000, guid: cced1b630e23e9342a665e6ac8f970cb, type: 2}
+  - {fileID: 11400000, guid: 76f5fbe5ef1e7a242a1c12fc982ee46d, type: 2}
+  - {fileID: 11400000, guid: 6800cd8359f120c4989dddfd365c2113, type: 2}
+  - {fileID: 11400000, guid: dd5ec8d4483c89d4f8ef8d122cd8265b, type: 2}
+  - {fileID: 11400000, guid: c21c8b328a4a9ca43be89ce2a56b402a, type: 2}
+  - {fileID: 11400000, guid: 743d476908417aa4b9e4c5210a79824c, type: 2}
+  - {fileID: 11400000, guid: c867aca79b22f8341be1bdefabb353b0, type: 2}
+  - {fileID: 11400000, guid: 70403dbd480cabc48ac5e3696f1426b6, type: 2}
+  - {fileID: 11400000, guid: 86ece8876cc680a48b3d22cfb1a7172c, type: 2}
+  - {fileID: 11400000, guid: 50fda44fc36143b41a7b566e99a796d3, type: 2}
+  - {fileID: 11400000, guid: 11c5e8ef428cbe1459e7798c4ce6fa0d, type: 2}
+  - {fileID: 11400000, guid: 6db10b3d2733cc44a9f49d3ebc53307e, type: 2}
+  - {fileID: 11400000, guid: 763234096bc256b46ae73a6a294822bb, type: 2}
+  - {fileID: 11400000, guid: 70d86720f4b38b548b60e39625dcda00, type: 2}
+  - {fileID: 11400000, guid: 2945b6e63b5f6e847a1d14aa9ae67087, type: 2}
+  - {fileID: 11400000, guid: 49fb3258ac5486e4bab04d9604130721, type: 2}
+  - {fileID: 11400000, guid: e62476d1fadb25d4a9eeef12b2547e68, type: 2}
+  - {fileID: 11400000, guid: 0aecfdca7d45d3746a6156b2044aeb39, type: 2}
+  abilitiesUnlocked: 
