@@ -24,13 +24,13 @@ public class EnemyBase : MonoBehaviour
     private AudioSource aud;
     public AudioClip bumpSound;
 
-    void Awake()
+    protected void Awake()
     {
         currentHP = maxHP;
         rb = GetComponent<Rigidbody2D>();
         aud = GetComponent<AudioSource>();
     }
-    void FixedUpdate()
+    protected void FixedUpdate()
     {
         if (dead)
         {
@@ -42,7 +42,7 @@ public class EnemyBase : MonoBehaviour
             rb.linearVelocity = direction.normalized * bumpPower * Mathf.Min(10, 1 / Mathf.Pow(direction.magnitude, 2));
         }
     }
-    private void Update()
+    protected void Update()
     {
         if (dead)
         {
@@ -92,7 +92,7 @@ public class EnemyBase : MonoBehaviour
             }
         }
     }
-    private void Die()
+    protected void Die()
     {
         if (!dead)
         {
@@ -101,9 +101,10 @@ public class EnemyBase : MonoBehaviour
             StartCoroutine(DieRoutine());
         }
     }
-    private IEnumerator DieRoutine()
+    protected IEnumerator DieRoutine()
     {
         // Instantiate(deathDust, transform.position, transform.rotation);
+        gameObject.SetActive(false);
         yield break;
     }
     private void OnTriggerEnter2D(Collider2D collision)
