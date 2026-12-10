@@ -7,32 +7,33 @@ using TMPro;
 public class EnemyBase : MonoBehaviour
 {
     [Header("Health")]
-    private float invincibilityTime = 0;
-    private Vector3 lastPosition;
+    public float invincibilityTime = 0;
+    protected Vector3 lastPosition;
     public bool dead;
     public float currentHP;
     public float maxHP = 25;
     public GameObject deathDust;
     public DamagePlayerTrigger linkedDmgTrig;
+    public float deathMPDrop;
 
     [Header("Movement")]
-    private float bumpTime = 0;
-    private float bumpPower;
-    private Vector2 bumpPosition;
-    private Rigidbody2D rb;
+    public float bumpTime = 0;
+    protected float bumpPower;
+    protected Vector2 bumpPosition;
+    protected Rigidbody2D rb;
 
     [Header("Sound")]
-    private AudioSource aud;
+    protected AudioSource aud;
     public AudioClip bumpSound;
 
-    protected void Awake()
+    protected virtual void Awake()
     {
         currentHP = maxHP;
         rb = GetComponent<Rigidbody2D>();
         aud = GetComponent<AudioSource>();
         linkedDmgTrig = GetComponentInChildren<DamagePlayerTrigger>();
     }
-    protected void FixedUpdate()
+    protected virtual void FixedUpdate()
     {
         if (dead)
         {
@@ -44,7 +45,7 @@ public class EnemyBase : MonoBehaviour
             rb.linearVelocity = direction.normalized * bumpPower * Mathf.Min(10, 1 / Mathf.Pow(direction.magnitude, 2));
         }
     }
-    protected void Update()
+    protected virtual void Update()
     {
         if (dead)
         {
@@ -67,9 +68,9 @@ public class EnemyBase : MonoBehaviour
         if (currentHP <= 0)
             Die();
     }
-    public void TakeHit(float damage)
+    public virtual void TakeHit(float damage)
     {
-        if (invincibilityTime <= 0)
+        if (invincibilityTime <= 0 || damage <= 0)
         {
             currentHP -= damage;
             if (currentHP < 0)
@@ -77,12 +78,13 @@ public class EnemyBase : MonoBehaviour
                 currentHP = 0;
                 Die();
             }
-            invincibilityTime = 0.2f;
+            invincibilityTime = 0.4f;
+            aud.PlayOneShot(bumpSound);
         }
     }
-    public void TakeHit(float damage, Vector2 bumpLocation)
+    public virtual void TakeHit(float damage, Vector2 bumpLocation)
     {
-        if (invincibilityTime <= 0)
+        if (invincibilityTime <= 0 || damage <= 0)
         {
             currentHP -= damage;
             if (currentHP < 0)
@@ -90,32 +92,30 @@ public class EnemyBase : MonoBehaviour
                 currentHP = 0;
                 Die();
             }
-            invincibilityTime = 0.2f;
+            invincibilityTime = 0.4f;
             if (bumpLocation != Vector2.positiveInfinity)
             {
                 bumpTime = 0.2f;
                 bumpPower = 1f;
                 bumpPosition = bumpLocation;
             }
+            aud.PlayOneShot(bumpSound);
         }
     }
-    protected void Die()
+    protected virtual void Die()
     {
         if (!dead)
         {
             rb.simulated = false;
             dead = true;
+            PlayerController.playerController.MPChange(deathMPDrop);
             StartCoroutine(DieRoutine());
         }
     }
-    protected IEnumerator DieRoutine()
+    protected virtual IEnumerator DieRoutine()
     {
-        // Instantiate(deathDust, transform.position, transform.rotation);
+        Instantiate(deathDust, transform.position, transform.rotation);
         gameObject.SetActive(false);
         yield break;
-    }
-    private void OnTriggerEnter2D(Collider2D collision)
-    {
-
     }
 }

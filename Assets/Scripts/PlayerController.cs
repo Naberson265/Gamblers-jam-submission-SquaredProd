@@ -12,11 +12,14 @@ public class PlayerController : MonoBehaviour
     private float invincibilityTime = 0;
     private Vector3 lastPosition;
     public bool dead, frozen;
-    public float currentHP;
+    public float currentHP, currentMP;
     public float maxHP = 100;
     public Slider healthSlider;
-    public Animator slideAnimator;
     public TMP_Text healthText;
+    public Animator slideAnimator;
+    public Slider MPSlider;
+    public TMP_Text MPText;
+    public Animator slideMPAnimator;
 
     [Header("Movement")]
     [SerializeField] private float moveSpeed = 5f;
@@ -32,7 +35,8 @@ public class PlayerController : MonoBehaviour
 
     [Header("Sound")]
     private AudioSource aud;
-    public AudioClip bumpSound;
+    public AudioClip bumpSound, swordSFX;
+    public AudioSource sourceSteps;
 
     [Header("Abilities/Moveset")]
     public List<float> abilityCooldowns;
@@ -50,6 +54,9 @@ public class PlayerController : MonoBehaviour
     void FixedUpdate()
     {
         healthSlider.value = currentHP;
+        healthText.text = $"{currentHP} HEALTH";
+        MPSlider.value = currentMP;
+        MPText.text = $"{currentMP} MANA";
         if (dead)
         {
             return;
@@ -64,9 +71,16 @@ public class PlayerController : MonoBehaviour
         playerAnimator.SetFloat("MotionY", inputDir.y);
         if (inputDir.magnitude != 0)
         {
+            if (!sourceSteps.enabled)
+            {
+                sourceSteps.enabled = true;
+                sourceSteps.Play();
+            }
             playerAnimator.SetFloat("LastX", inputDir.x);
             playerAnimator.SetFloat("LastY", inputDir.y);
         }
+        else
+            sourceSteps.enabled = false;
         if (frozen) inputDir = Vector2.zero;
         
         if (inputDir.sqrMagnitude > 1f) inputDir.Normalize();
@@ -224,11 +238,12 @@ public class PlayerController : MonoBehaviour
         playerAnimator.SetTrigger("Punch");
         yield return new WaitForSeconds(0.1f);
         attackHitboxes[0].SetActive(false);
+        aud.PlayOneShot(swordSFX);
         yield break;
     }
     public void TakeHit(float damage)
     {
-        if (invincibilityTime <= 0)
+        if (invincibilityTime <= 0 || damage <= 0)
         {
             if (damage < 0)
                 slideAnimator.SetTrigger("Hit");
@@ -245,11 +260,11 @@ public class PlayerController : MonoBehaviour
     }
     public void TakeHit(float damage, Vector2 bumpLocation)
     {
-        if (invincibilityTime <= 0)
+        if (invincibilityTime <= 0 || damage <= 0)
         {
-            if (damage < 0)
+            if (damage > 0)
                 slideAnimator.SetTrigger("Hit");
-            if (damage >= 0)
+            if (damage <= 0)
                 slideAnimator.SetTrigger("Heal");
             currentHP -= damage;
             if (currentHP < 0)
@@ -264,6 +279,22 @@ public class PlayerController : MonoBehaviour
                 bumpPower = 1f;
                 bumpPosition = bumpLocation;
             }
+        }
+    }
+    public void MPChange(float addedMP)
+    {
+        if (currentMP + addedMP < 0)
+        {
+            return;
+        }
+        if (addedMP < 0)
+            slideMPAnimator.SetTrigger("Hit");
+        if (addedMP >= 0)
+            slideMPAnimator.SetTrigger("Heal");
+        currentMP += addedMP;
+        if (currentMP > 100)
+        {
+            currentMP = 100;
         }
     }
     private void Die()

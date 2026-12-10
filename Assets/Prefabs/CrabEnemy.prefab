@@ -27,7 +27,7 @@ Transform:
   m_GameObject: {fileID: 4955202210689596548}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: -0.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -102,7 +102,7 @@ Animator:
   m_GameObject: {fileID: 4955202210689596548}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: f7617de701725be48902296d54f0887d, type: 2}
+  m_Controller: {fileID: 9100000, guid: c4106d26a482c124c83527e231dd33d6, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -123,12 +123,14 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 826814353375542539}
+  - component: {fileID: 7933677113163912958}
   - component: {fileID: 6599192696457234241}
+  - component: {fileID: 7645730687537673357}
   - component: {fileID: 6659936327939779246}
   - component: {fileID: 2171129221061308303}
   m_Layer: 0
   m_Name: CrabEnemy
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -149,6 +151,20 @@ Transform:
   - {fileID: 3738660058957335143}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7933677113163912958
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6548994238273680275}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6beb72321898d5c48af86ace21e4d514, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DamagePlayerTrigger
+  damageDeal: 5
+  bump: 1
 --- !u!50 &6599192696457234241
 Rigidbody2D:
   serializedVersion: 5
@@ -176,6 +192,33 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
+--- !u!114 &7645730687537673357
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6548994238273680275}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f1ff94b2f4c137246b665060f965d70c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CrabEnemy
+  invincibilityTime: 0
+  dead: 0
+  currentHP: 25
+  maxHP: 25
+  deathDust: {fileID: 1611348483204462702, guid: 4632341810f7bde4d83302d6e0b6d615, type: 3}
+  linkedDmgTrig: {fileID: 7933677113163912958}
+  deathMPDrop: 10
+  bumpTime: 0
+  bumpSound: {fileID: 8300000, guid: 94e3b7cc13e35084d9a9d3c29dfeff9c, type: 3}
+  enemyAnim: {fileID: 2164667027482920037}
+  moveSpeed: 3
+  autoDistance: 3
+  stepsSound: {fileID: 8300000, guid: f5fd9288374ce544a8041d41b07e2f38, type: 3}
+  targets: []
+  currentTarget: 0
 --- !u!58 &6659936327939779246
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -206,7 +249,7 @@ CircleCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
@@ -223,20 +266,20 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: f5fd9288374ce544a8041d41b07e2f38, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
-  Loop: 0
+  Loop: 1
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
   Priority: 128
   DopplerLevel: 1
   MinDistance: 1
-  MaxDistance: 500
+  MaxDistance: 20
   Pan2D: 0
-  rolloffMode: 0
+  rolloffMode: 1
   BypassEffects: 0
   BypassListenerEffects: 0
   BypassReverbZones: 0
@@ -269,7 +312,7 @@ AudioSource:
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 0
+      value: 1
       inSlope: 0
       outSlope: 0
       tangentMode: 0
