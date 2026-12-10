@@ -13,6 +13,7 @@ public class EnemyBase : MonoBehaviour
     public float currentHP;
     public float maxHP = 25;
     public GameObject deathDust;
+    public DamagePlayerTrigger linkedDmgTrig;
 
     [Header("Movement")]
     private float bumpTime = 0;
@@ -29,6 +30,7 @@ public class EnemyBase : MonoBehaviour
         currentHP = maxHP;
         rb = GetComponent<Rigidbody2D>();
         aud = GetComponent<AudioSource>();
+        linkedDmgTrig = GetComponentInChildren<DamagePlayerTrigger>();
     }
     protected void FixedUpdate()
     {
@@ -52,9 +54,14 @@ public class EnemyBase : MonoBehaviour
         {
             bumpTime -= Time.deltaTime;
         }
-        else if (invincibilityTime > 0)
+        if (invincibilityTime > 0)
         {
+            linkedDmgTrig.enabled = false;
             invincibilityTime -= Time.deltaTime;
+        }
+        else
+        {
+            linkedDmgTrig.enabled = true;
         }
         lastPosition = transform.position;
         if (currentHP <= 0)
