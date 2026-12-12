@@ -8,42 +8,54 @@ public class WheelScreen : MonoBehaviour
 {
     public Animator screenAnimations;
     public GameObject coreSpinner;
-    public float spinStartVelocity;
     public TMP_Text rolledAbilityText;
     public Image rolledAbilityIcon;
     public TMP_Text rolledAbilityTextDesc;
     public List<Image> abilityCrossIconList;
     public bool canLeave;
+    public AudioSource aud;
+    public AudioClip tickSFX, resultSFX;
+
     void OnEnable()
     {
         canLeave = false;
         coreSpinner.transform.rotation = Quaternion.identity;
         StartCoroutine(WheelSpin());
+        if (screenAnimations != null)
+        {
+            screenAnimations.updateMode = AnimatorUpdateMode.UnscaledTime;
+            screenAnimations.ResetTrigger("ShowSpinResult");
+            screenAnimations.ResetTrigger("Close");
+        }
     }
     IEnumerator WheelSpin()
     {
         // Animation
+        List<int> lockedResults = new List<int>();
+        for (int i = 0; i < AbilityManagement.abilityMan.allAbilities.Count; i++)
+        {
+            if (AbilityManagement.abilityMan.UnlockCheck(i))
+            {
+                lockedResults.Add(i);
+            }
+        }
+        float startZ = coreSpinner.transform.localEulerAngles.z;
+        int sectionIndex = lockedResults[Random.Range(0, lockedResults.Count)];
+        float targetNormalizedZ = Mathf.Repeat(((sectionIndex * 18f) + 9f + Random.Range(-6f, 6f)), 360f);
+        int extraSpins = Random.Range(5, 8);
+        float totalRotation = (360f * extraSpins) + Mathf.Repeat(targetNormalizedZ - startZ, 360f);
         yield return new WaitForSecondsRealtime(1.5f);
-        spinStartVelocity = Random.Range(720f, 1080f);
-        float currentVelocity = 0f;
-        while (currentVelocity < spinStartVelocity)
+        float spinDuration = 3.5f;
+        float elapsed = 0f;
+        while (elapsed < spinDuration)
         {
-            currentVelocity += 600f * Time.unscaledDeltaTime;
-            coreSpinner.transform.Rotate(0f, 0f, currentVelocity * Time.unscaledDeltaTime);
+            elapsed += Time.unscaledDeltaTime;
+            float t = Mathf.Clamp01(elapsed / spinDuration);
+            float currentZ = startZ + (totalRotation * (1f - Mathf.Pow(1f - t, 3f)));
+            coreSpinner.transform.localEulerAngles = new Vector3(0f, 0f, currentZ);
             yield return null;
         }
-        currentVelocity = spinStartVelocity;
-        while (currentVelocity > 0f)
-        {
-            currentVelocity -= 130f * Time.unscaledDeltaTime;
-            coreSpinner.transform.Rotate(0f, 0f, currentVelocity * Time.unscaledDeltaTime);
-            yield return null;
-        }
-        currentVelocity = 0;
-        // Get final spinner segment
-        float finalAngle = Mathf.DeltaAngle(0f, coreSpinner.transform.localEulerAngles.z);
-        finalAngle = Mathf.Repeat(finalAngle + 180f, 360f);
-        int sectionIndex = Mathf.FloorToInt(finalAngle / 18f);
+        coreSpinner.transform.localEulerAngles = new Vector3(0f, 0f, startZ + totalRotation);   
         // Set up text and display stuff
         AbilityManagement.abilityMan.UnlockAbility(sectionIndex);
         rolledAbilityText.text = AbilityManagement.abilityMan.allAbilities[sectionIndex].abilityName;
@@ -51,7 +63,9 @@ public class WheelScreen : MonoBehaviour
         rolledAbilityIcon.sprite = AbilityManagement.abilityMan.allAbilities[sectionIndex].icon;
         yield return new WaitForSecondsRealtime(0.5f);
         screenAnimations.SetTrigger("ShowSpinResult");
-        yield return new WaitForSecondsRealtime(1f);
+        yield return new WaitForSecondsRealtime(0.5f);
+        aud.PlayOneShot(resultSFX);
+        yield return new WaitForSecondsRealtime(0.5f);
         canLeave = true;
         yield break;
     }

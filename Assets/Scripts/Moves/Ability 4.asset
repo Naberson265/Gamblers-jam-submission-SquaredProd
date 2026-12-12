@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Ability 4
   m_EditorClassIdentifier: Assembly-CSharp::AbilityData
   abilityName: Quick Dash
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 3395292b479fa8140807833470952bc4, type: 3}
   abilityDesc: Boost quickly in any direction you want! Press the X key to use.
   combinationButtons:
   - Move5

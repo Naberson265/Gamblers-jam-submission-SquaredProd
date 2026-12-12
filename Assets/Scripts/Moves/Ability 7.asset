@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: Ability 7
   m_EditorClassIdentifier: Assembly-CSharp::AbilityData
   abilityName: Overcharge
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 690a421c737f1c5408332d23cba58128, type: 3}
   abilityDesc: Electrocute any enemy within close range! Press Shift + R to use.
   combinationButtons:
   - Move3
+  - MoveCombo1

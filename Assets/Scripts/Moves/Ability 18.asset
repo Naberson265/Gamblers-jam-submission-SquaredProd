@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b50ab5313e5a05144ae9419489776b55, type: 3}
   m_Name: Ability 18
   m_EditorClassIdentifier: Assembly-CSharp::AbilityData
-  abilityName: Enemy Grapple
-  icon: {fileID: 0}
-  abilityDesc: Hook onto nearby enemies and bring them in to easily deal damage!
-    Press Shift + Z to use.
+  abilityName: Deflection
+  icon: {fileID: 21300000, guid: 6a2eb67afb3b2c0419c92876dc4a3245, type: 3}
+  abilityDesc: For 10 seconds, when an enemy hits you, it takes some of the damage
+    that you take. Press Alt + Z to use.
   combinationButtons:
   - Move4
+  - MoveCombo3

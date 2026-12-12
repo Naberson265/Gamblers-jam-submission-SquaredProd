@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Ability 3
   m_EditorClassIdentifier: Assembly-CSharp::AbilityData
   abilityName: Boomerang Throw
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: ce180fb7d0ed7ec4c94c3fc839e50229, type: 3}
   abilityDesc: Throw a boomerang at enemies and watch it fly back and hit some more!
     Press the Z key to use.
   combinationButtons:

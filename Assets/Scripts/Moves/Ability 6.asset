@@ -13,8 +13,9 @@ MonoBehaviour:
   m_Name: Ability 6
   m_EditorClassIdentifier: Assembly-CSharp::AbilityData
   abilityName: Forcefield
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 9235ec471dc062c4f8405ce2c509a017, type: 3}
   abilityDesc: Create a forcefield around you that can tank 25 HP of damage! Press
     Shift + Q to use.
   combinationButtons:
   - Move2
+  - MoveCombo1

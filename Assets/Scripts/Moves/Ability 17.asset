@@ -12,8 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b50ab5313e5a05144ae9419489776b55, type: 3}
   m_Name: Ability 17
   m_EditorClassIdentifier: Assembly-CSharp::AbilityData
-  abilityName: Overcharge
-  icon: {fileID: 0}
-  abilityDesc: Electrocute any enemy within close range! Press Shift + R to use.
+  abilityName: Life Steal
+  icon: {fileID: 21300000, guid: cbbc3b77fa1fc964da0cff1380c172ba, type: 3}
+  abilityDesc: For 10 seconds, when you hit an enemy, you gain some of the health
+    you made the enemy lose. Press Alt + R to use.
   combinationButtons:
   - Move3
+  - MoveCombo3

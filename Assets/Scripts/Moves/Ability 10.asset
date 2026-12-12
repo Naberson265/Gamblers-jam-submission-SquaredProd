@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b50ab5313e5a05144ae9419489776b55, type: 3}
   m_Name: Ability 10
   m_EditorClassIdentifier: Assembly-CSharp::AbilityData
-  abilityName: Sword Slash
+  abilityName: Aquatic Circle
   icon: {fileID: 0}
-  abilityDesc: Use your sword to attack an enemy in front of you! Press the E key
-    to use.
+  abilityDesc: Spin water around you to damage and knock away enemies. Press Ctrl
+    + E to use.
   combinationButtons:
   - Move1
+  - MoveCombo2

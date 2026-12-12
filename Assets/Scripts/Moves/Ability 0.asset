@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Ability 0
   m_EditorClassIdentifier: Assembly-CSharp::AbilityData
   abilityName: Sword Slash
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: d5e3e0130f0a91a45ac6f9223b877c09, type: 3}
   abilityDesc: Use your sword to attack an enemy in front of you! Press the E key
     to use.
   combinationButtons:

@@ -13,8 +13,9 @@ MonoBehaviour:
   m_Name: Ability 8
   m_EditorClassIdentifier: Assembly-CSharp::AbilityData
   abilityName: Enemy Grapple
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 4005b693bf699344b9140389636e3835, type: 3}
   abilityDesc: Hook onto nearby enemies and bring them in to easily deal damage!
     Press Shift + Z to use.
   combinationButtons:
   - Move4
+  - MoveCombo1

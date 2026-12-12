@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b50ab5313e5a05144ae9419489776b55, type: 3}
   m_Name: Ability 19
   m_EditorClassIdentifier: Assembly-CSharp::AbilityData
-  abilityName: Striking Shield
+  abilityName: Super Speed
   icon: {fileID: 0}
-  abilityDesc: Charge into enemies with your shield at fast speeds! Press Shift +
-    X to use.
+  abilityDesc: Sprint around at 1.5x the speed for 10 seconds, and supercharge your
+    dashes (if unlocked)! Press Alt + X to use.
   combinationButtons:
   - Move5
+  - MoveCombo3

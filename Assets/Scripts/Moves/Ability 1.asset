@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Ability 1
   m_EditorClassIdentifier: Assembly-CSharp::AbilityData
   abilityName: Shield Block
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: e7570f2129dc8b84ab3a290c704f8d58, type: 3}
   abilityDesc: Block most incoming attacks with your shield! Press the Q key to use.
   combinationButtons:
   - Move2

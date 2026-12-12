@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b50ab5313e5a05144ae9419489776b55, type: 3}
   m_Name: Ability 13
   m_EditorClassIdentifier: Assembly-CSharp::AbilityData
-  abilityName: Boomerang Throw
-  icon: {fileID: 0}
-  abilityDesc: Throw a boomerang at enemies and watch it fly back and hit some more!
-    Press the Z key to use.
+  abilityName: Aero Blast
+  icon: {fileID: 21300000, guid: 45a7543649ab2ef48b7afaf6ea418342, type: 3}
+  abilityDesc: Blow away nearby enemies with wind to make some space. Press Ctrl
+    + Z to use.
   combinationButtons:
   - Move4
+  - MoveCombo2

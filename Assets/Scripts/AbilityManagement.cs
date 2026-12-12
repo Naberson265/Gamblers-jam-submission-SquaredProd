@@ -25,6 +25,12 @@ public class AbilityManagement : MonoBehaviour
     {
         
     }
+    public bool UnlockCheck(int abilityID)
+    {
+        // return abilitiesUnlocked[abilityID];
+        return true;
+        // test
+    }
     public void UnlockAbility(int abilityID)
     {
         abilitiesUnlocked[abilityID] = true;

@@ -11,9 +11,9 @@ public class GameController : MonoBehaviour
     public static GameController gameController { get; private set; }
     public GameObject pauseScreen;
     public GameObject wheelScreen;
-    public bool paused;
-    public bool inWheel;
+    public bool paused, inWheel, rushMusic;
     public AudioSource aud;
+    public AudioClip mainSong, rushSong;
 
     void Awake()
     {
@@ -32,6 +32,17 @@ public class GameController : MonoBehaviour
         }
         if (Input.GetKeyDown(KeyCode.H))
             OpenWheelScreen();
+
+        if (rushMusic && aud.clip != rushSong)
+        {
+            aud.clip = rushSong;
+            aud.Play();
+        }
+        else if (!rushMusic && aud.clip != mainSong)
+        {
+            aud.clip = mainSong;
+            aud.Play();
+        }
     }
     public void OpenWheelScreen()
     {

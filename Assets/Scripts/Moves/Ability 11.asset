@@ -12,8 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b50ab5313e5a05144ae9419489776b55, type: 3}
   m_Name: Ability 11
   m_EditorClassIdentifier: Assembly-CSharp::AbilityData
-  abilityName: Shield Block
-  icon: {fileID: 0}
-  abilityDesc: Block most incoming attacks with your shield! Press the Q key to use.
+  abilityName: Regeneration
+  icon: {fileID: 21300000, guid: a4e787c7a1fa3c04590ede33818c05ba, type: 3}
+  abilityDesc: Regain 15 HP instantly! Press Ctrl + Q to use.
   combinationButtons:
   - Move2
+  - MoveCombo2

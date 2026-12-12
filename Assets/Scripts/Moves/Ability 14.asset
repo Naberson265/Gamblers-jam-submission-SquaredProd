@@ -12,8 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b50ab5313e5a05144ae9419489776b55, type: 3}
   m_Name: Ability 14
   m_EditorClassIdentifier: Assembly-CSharp::AbilityData
-  abilityName: Quick Dash
-  icon: {fileID: 0}
-  abilityDesc: Boost quickly in any direction you want! Press the X key to use.
+  abilityName: Wall of Flames
+  icon: {fileID: 21300000, guid: b32348645c6581d4cb70d36ed3510a08, type: 3}
+  abilityDesc: Summon a wall of fire in front of you that damages enemies but not
+    you! Press Ctrl + Q to use.
   combinationButtons:
   - Move5
+  - MoveCombo2

@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b50ab5313e5a05144ae9419489776b55, type: 3}
   m_Name: Ability 16
   m_EditorClassIdentifier: Assembly-CSharp::AbilityData
-  abilityName: Forcefield
+  abilityName: Invincibility
   icon: {fileID: 0}
-  abilityDesc: Create a forcefield around you that can tank 25 HP of damage! Press
-    Shift + Q to use.
+  abilityDesc: Be completely invulnerable to any attacks for 10 seconds! Press Alt
+    + Q to use.
   combinationButtons:
   - Move2
+  - MoveCombo3
