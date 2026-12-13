@@ -15,6 +15,7 @@ public class EnemyBase : MonoBehaviour
     public GameObject deathDust;
     public DamagePlayerTrigger linkedDmgTrig;
     public float deathMPDrop;
+    public bool canMorph = true;
 
     [Header("Movement")]
     public float bumpTime = 0;
@@ -120,7 +121,7 @@ public class EnemyBase : MonoBehaviour
     }
     protected virtual void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.tag == "EnemyMorpher")
+        if (other.tag == "EnemyMorpher" && canMorph)
         {
             rb.simulated = false;
             dead = true;

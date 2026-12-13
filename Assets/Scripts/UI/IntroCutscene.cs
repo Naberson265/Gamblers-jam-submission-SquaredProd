@@ -10,6 +10,7 @@ public class IntroCutscene : MonoBehaviour
     public int currentPage;
     public Sprite[] drawings;
     public string[] texts;
+    public string nextScene = "BeachLevelScene";
 
     void Update()
     {
@@ -18,7 +19,7 @@ public class IntroCutscene : MonoBehaviour
             currentPage++;
             if (currentPage >= drawings.Length)
             {
-                SceneManager.LoadScene("BeachLevelScene");
+                SceneManager.LoadScene(nextScene);
                 currentPage = drawings.Length - 1;
                 return;
             }

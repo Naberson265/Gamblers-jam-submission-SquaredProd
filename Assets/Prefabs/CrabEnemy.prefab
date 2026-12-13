@@ -192,7 +192,7 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 0
+  m_Constraints: 4
 --- !u!114 &7645730687537673357
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -217,7 +217,6 @@ MonoBehaviour:
   enemyAnim: {fileID: 2164667027482920037}
   moveSpeed: 3
   autoDistance: 3
-  stepsSound: {fileID: 8300000, guid: f5fd9288374ce544a8041d41b07e2f38, type: 3}
   targets: []
   currentTarget: 0
 --- !u!58 &6659936327939779246

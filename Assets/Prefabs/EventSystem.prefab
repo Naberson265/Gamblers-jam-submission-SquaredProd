@@ -138,19 +138,31 @@ MonoBehaviour:
   paused: 0
   inWheel: 0
   rushMusic: 0
+  bossMode: 0
+  bossIntroPlayed: 0
+  bossDefeated: 0
   aud: {fileID: 8592213622051725690}
   rushSong: {fileID: 8300000, guid: e1ddd619fa4dae94faca9a0b90565e03, type: 3}
   bossSongStart: {fileID: 8300000, guid: d3b83f068b6dacf49a60089a165c8808, type: 3}
   bossSongLoop: {fileID: 8300000, guid: e742b5e8873bd0e46be1c5232ae525d1, type: 3}
   mainSongs:
   - {fileID: 8300000, guid: 553e7203d7381b74fb272a701fd602fc, type: 3}
-  - {fileID: 8300000, guid: 553e7203d7381b74fb272a701fd602fc, type: 3}
+  - {fileID: 8300000, guid: 0beb703207495884ea943eb5c68835fa, type: 3}
   - {fileID: 8300000, guid: 606995812df52074c9ed9e7593e83035, type: 3}
   currentSong: 0
   guideText: {fileID: 0}
   guideTextAnimator: {fileID: 0}
   tinter1: {fileID: 0}
   tinter2: {fileID: 0}
+  bossHP: {fileID: 0}
+  bosshealthSlider: {fileID: 0}
+  bosshealthText: {fileID: 0}
+  bossAssets: {fileID: 1542657099185235714, guid: 20309345302a18d41bb9de0730d2ce28, type: 3}
+  bossCornerTargets:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
 --- !u!114 &1106650527917739533
 MonoBehaviour:
   m_ObjectHideFlags: 0

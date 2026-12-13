@@ -20,6 +20,12 @@ public class GameController : MonoBehaviour
     public Animator guideTextAnimator;
     public Image tinter1;
     public SpriteRenderer tinter2;
+    public GameObject bossHP;
+    public Slider bosshealthSlider;
+    public TMP_Text bosshealthText;
+    public GameObject bossAssets;
+    public GameObject currentBossAssets;
+    public GameObject[] bossCornerTargets;
 
     void Awake()
     {
@@ -27,6 +33,7 @@ public class GameController : MonoBehaviour
     }
     void Start()
     {
+        Time.timeScale = 1;
         aud = GetComponent<AudioSource>();
         if (PlayerPrefs.GetInt("GameCompleted") == 0) StartCoroutine(StartGuide());
     }
@@ -41,6 +48,7 @@ public class GameController : MonoBehaviour
         {
             if (!bossMode)
             {
+                if (bossHP.activeSelf) bossHP.SetActive(false);
                 if (rushMusic && aud.clip != rushSong)
                 {
                     aud.clip = rushSong;
@@ -54,11 +62,13 @@ public class GameController : MonoBehaviour
             }
             else if (bossMode && !bossIntroPlayed && aud.clip != bossSongStart)
             {
+                if (!bossHP.activeSelf) bossHP.SetActive(true);
                 aud.clip = bossSongStart;
                 aud.Play();
             }
             else if (bossMode && bossIntroPlayed && aud.clip != bossSongLoop)
             {
+                if (!bossHP.activeSelf) bossHP.SetActive(true);
                 aud.clip = bossSongLoop;
                 aud.Play();
             }
@@ -70,6 +80,7 @@ public class GameController : MonoBehaviour
     }
     public void OpenWheelScreen()
     {
+        if (AbilityManagement.abilityMan.TotalAbilitiesUnlocked() >= 20) return;
         wheelScreen.SetActive(true);
         Time.timeScale = 0;
         inWheel = true;
@@ -120,5 +131,13 @@ public class GameController : MonoBehaviour
         bossIntroPlayed = false;
         yield return new WaitForSeconds(34.955f);
         bossIntroPlayed = true;
+    }
+    public void ResetBossAssets()
+    {
+        GameObject pastBoss = currentBossAssets;
+        currentBossAssets = null;
+        Destroy(pastBoss);
+        // Respawn stuff in case you died on the boss previously
+        currentBossAssets = Instantiate(bossAssets, new Vector3(-131, 174, 0), transform.rotation);
     }
 }

@@ -165,6 +165,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DamagePlayerTrigger
   damageDeal: 5
   bump: 1
+  canShield: 1
 --- !u!50 &4061791796187215485
 Rigidbody2D:
   serializedVersion: 5
@@ -347,6 +348,6 @@ MonoBehaviour:
   bumpTime: 0
   bumpSound: {fileID: 8300000, guid: 94e3b7cc13e35084d9a9d3c29dfeff9c, type: 3}
   enemyAnim: {fileID: 1907597022743425903}
-  timeBetweenPopups: 10
+  timeBetweenPopups: 5
   rangeToAppear: 7
   fishBullet: {fileID: 1025695357134424667, guid: a29609c38c0dc654b925280df5bfcfce, type: 3}

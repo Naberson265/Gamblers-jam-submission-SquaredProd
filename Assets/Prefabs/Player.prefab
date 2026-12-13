@@ -613,6 +613,7 @@ MonoBehaviour:
   deceleration: 35
   playerAnimator: {fileID: 6958354063857697197}
   shieldAnim: {fileID: 8336783870964112791}
+  lastMoveDirection: {x: 0, y: -1}
   pSprite: {fileID: 0}
   bumpSound: {fileID: 0}
   swordSFX: {fileID: 0}
@@ -637,10 +638,10 @@ MonoBehaviour:
   flameV: {fileID: 1987977697052198966, guid: 4bc62199ef7db20419266648431ba471, type: 3}
   electroBall: {fileID: 2580099477445872188, guid: ff3a621f6b2dc88419af7b69c791aaae, type: 3}
   overcharge: {fileID: 3718831594879371544, guid: 41d9fd4ff0232624fb1af91b49ee67f1, type: 3}
-  boomerang: {fileID: 0}
+  boomerang: {fileID: 8831272034245993354, guid: 7ea9cc2fa5af6ae40a64cd456fd8785e, type: 3}
   forcefieldObj: {fileID: 6985310342483311304, guid: 985e9c81ae0a0294282a08d5e76db179, type: 3}
   aquaCircleShot: {fileID: 1025695357134424667, guid: 581f8fa51a4fb124c9441517f60111d0, type: 3}
-  hook: {fileID: 0}
+  hook: {fileID: 4834539555072925206, guid: cce7c8aeb2380704fb4eb3fc77c31470, type: 3}
   bomb: {fileID: 1987977697052198966, guid: f3d7216c1b6aae64a9bd12be942830e6, type: 3}
   windBall: {fileID: 1025695357134424667, guid: b8465680475a55c4aa22219e17485b79, type: 3}
   eneMorphTrigger: {fileID: 158272074344280593, guid: 0a844a74c666c2045a7ed86847a31b8a, type: 3}

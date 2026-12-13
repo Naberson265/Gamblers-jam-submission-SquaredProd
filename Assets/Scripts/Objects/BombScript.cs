@@ -17,7 +17,8 @@ public class BombScript : MonoBehaviour
         {
             timer = 100;
             range.enabled = true;
-            Destroy(gameObject, 0.01f);
+            Instantiate(explodeDust, transform.position, Quaternion.identity);
+            Destroy(gameObject, 0.05f);
         }
     }
 }

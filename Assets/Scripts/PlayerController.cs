@@ -33,7 +33,7 @@ public class PlayerController : MonoBehaviour
     private Rigidbody2D rb;
     [SerializeField] private Animator playerAnimator;
     [SerializeField] private Animator shieldAnim;
-    private Vector2 lastMoveDirection = Vector2.down;
+    public Vector2 lastMoveDirection = Vector2.down;
     public GameObject pSprite;
     // public List<SpeedMultiplier> speedMults = new List<SpeedMultiplier>();
 
@@ -291,8 +291,11 @@ public class PlayerController : MonoBehaviour
                 if (Input.GetButton("MoveCombo1") && abm.UnlockCheck(7))
                 {
                     // Ability 7
-                    GameObject newOvercharge = Instantiate(overcharge, transform.position - new Vector3(0, 0.5f, 0), transform.rotation);
-                    Destroy(newOvercharge, 1);
+                    if (MPChange(-25))
+                    {
+                        GameObject newOvercharge = Instantiate(overcharge, transform.position - new Vector3(0, 0.5f, 0), transform.rotation);
+                        Destroy(newOvercharge, 1);
+                    }
                 }
                 else if (Input.GetButton("MoveCombo2") && abm.UnlockCheck(12))
                 {
@@ -321,7 +324,8 @@ public class PlayerController : MonoBehaviour
                 if (Input.GetButton("MoveCombo1") && abm.UnlockCheck(8))
                 {
                     // Ability 8
-                    Instantiate(hook, transform.position, transform.rotation);
+                    if (MPChange(-20))
+                        Instantiate(hook, transform.position, transform.rotation);
                 }
                 else if (Input.GetButton("MoveCombo2") && abm.UnlockCheck(13))
                 {
@@ -349,8 +353,11 @@ public class PlayerController : MonoBehaviour
                 else if (abm.UnlockCheck(3))
                 {
                     // Ability 3
-                    Instantiate(boomerang, transform.position, transform.rotation);
-                    aud.PlayOneShot(bumpSound);
+                    if (MPChange(-10))
+                    {
+                        Instantiate(boomerang, transform.position, transform.rotation);
+                        aud.PlayOneShot(bumpSound);
+                    }
                 }
             }
             #endregion
@@ -602,7 +609,11 @@ public class PlayerController : MonoBehaviour
         TakeHit(-maxHP * 2f, false); // set health to max
         MPChange(-currentMP); // set MP to 0
         yield return new WaitForSecondsRealtime(1f);
+        GameController.gameController.bossMode = false;
+        GameController.gameController.bossIntroPlayed = false;
+        FindFirstObjectByType<CameraController>().bossMode = false;
         Instantiate(dashDust, transform.position, transform.rotation);
+        GameController.gameController.ResetBossAssets();
         pSprite.SetActive(true);
         rb.simulated = true;
         dead = false;

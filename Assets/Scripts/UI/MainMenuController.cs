@@ -5,6 +5,7 @@ using UnityEngine.SceneManagement;
 public class MainMenuController : MonoBehaviour
 {
     public Slider diffSlider;
+    public GameObject superModeButton;
 
     public void LoadSuperScene(string sceneToLoad)
     {
@@ -17,6 +18,8 @@ public class MainMenuController : MonoBehaviour
     }
     void Start()
     {
+        if (PlayerPrefs.GetInt("GameCompleted") >= 1) superModeButton.SetActive(true);
+        else superModeButton.SetActive(false);
         diffSlider.value = PlayerPrefs.GetInt("Difficulty", 1);
         diffSlider.onValueChanged.AddListener(SetDifficulty);
     }

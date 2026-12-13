@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine.UI;
@@ -8,10 +9,6 @@ public class FinalBoss : EnemyBase
 {
     public static FinalBoss bossGreed { get; private set; }
 
-    [Header("Health")]
-    public Slider healthSlider;
-    public TMP_Text healthText;
-
     [Header("Movement")]
     [SerializeField] private float moveSpeed = 3.2f;
     private float ogMoveSpeed = 3.2f;
@@ -20,7 +17,6 @@ public class FinalBoss : EnemyBase
     private Vector2 lastMoveDirection = Vector2.down;
     public GameObject pSprite;
     public float stopDistance = 0.2f;
-    public GameObject[] cornerTargets;
     public float timeUntilCorner;
     private int activeCornerTarget;
     private bool movingToCorner;
@@ -42,8 +38,8 @@ public class FinalBoss : EnemyBase
     }
     protected override void FixedUpdate()
     {
-        healthSlider.value = currentHP;
-        healthText.text = $"{Mathf.RoundToInt(currentHP)} BOSS HEALTH";
+        GameController.gameController.bosshealthSlider.value = currentHP;
+        GameController.gameController.bosshealthText.text = $"{Mathf.RoundToInt(currentHP)} BOSS HEALTH";
         if (dead)
         {
             rb.linearVelocity = Vector2.zero;
@@ -73,7 +69,7 @@ public class FinalBoss : EnemyBase
         }
         else if (movingToCorner)
         {
-            Vector2 toCorner = (Vector2)cornerTargets[activeCornerTarget].transform.position - rb.position;
+            Vector2 toCorner = (Vector2)GameController.gameController.bossCornerTargets[activeCornerTarget].transform.position - rb.position;
             Vector2 targetVelocity = Vector2.zero;
             if (toCorner.sqrMagnitude > 0.2f)
             {
@@ -106,7 +102,7 @@ public class FinalBoss : EnemyBase
         if (timeUntilCorner <= 0)
         {
             timeUntilCorner = 15f;
-            activeCornerTarget = Random.Range(0, cornerTargets.Length);
+            activeCornerTarget = Random.Range(0, GameController.gameController.bossCornerTargets.Length);
             movingToCorner = true;
         }
         base.Update();
@@ -256,6 +252,10 @@ public class FinalBoss : EnemyBase
         yield return new WaitForSeconds(2f);
         Instantiate(deathDust, transform.position, transform.rotation);
         GameController.gameController.bossDefeated = true;
+        PlayerPrefs.SetInt("GameCompleted", PlayerPrefs.GetInt("GameCompleted") + 1);
+        PlayerPrefs.Save();
+        yield return new WaitForSeconds(2f);
+        SceneManager.LoadScene("Ending");
         gameObject.SetActive(false);
         yield break;
     }
