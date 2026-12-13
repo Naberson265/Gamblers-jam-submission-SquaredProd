@@ -1382105,7 +1382105,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2458014199009189850, guid: c7b57649cc3a9544cb3df965ed98fa50, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -131
+      value: -130.5
       objectReference: {fileID: 0}
     - target: {fileID: 2458014199009189850, guid: c7b57649cc3a9544cb3df965ed98fa50, type: 3}
       propertyPath: m_LocalPosition.y
@@ -1382151,6 +1382151,10 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 21300000, guid: 76a1fa36603c7674b84a3f7f45e4b127, type: 3}
+    - target: {fileID: 7385526245211005470, guid: c7b57649cc3a9544cb3df965ed98fa50, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.5
+      objectReference: {fileID: 0}
     - target: {fileID: 8336693253144209863, guid: c7b57649cc3a9544cb3df965ed98fa50, type: 3}
       propertyPath: m_Name
       value: Chest

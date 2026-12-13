@@ -48,8 +48,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   collide: {fileID: 4437171349389769765}
   cam: {fileID: 0}
-  guideText: {fileID: 0}
-  guideTextAnimator: {fileID: 0}
   boss: {fileID: 8728787860808489438}
 --- !u!61 &4437171349389769765
 BoxCollider2D:
@@ -1173,7 +1171,7 @@ MonoBehaviour:
   deathDust: {fileID: 1611348483204462702, guid: 4632341810f7bde4d83302d6e0b6d615, type: 3}
   linkedDmgTrig: {fileID: 3797082239153362102}
   deathMPDrop: 0
-  canMorph: 1
+  canMorph: 0
   bumpTime: 0
   bumpSound: {fileID: 8300000, guid: 94e3b7cc13e35084d9a9d3c29dfeff9c, type: 3}
   moveSpeed: 4
@@ -1181,11 +1179,6 @@ MonoBehaviour:
   playerAnimator: {fileID: 3765030562505143782}
   pSprite: {fileID: 6830706674568135632}
   stopDistance: 1.5
-  cornerTargets:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
   timeUntilCorner: 15
   swordSFX: {fileID: 8300000, guid: 9a13f550c0259fc42a674c65d816a66e, type: 3}
   dashSFX: {fileID: 8300000, guid: 9a13f550c0259fc42a674c65d816a66e, type: 3}

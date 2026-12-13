@@ -18,6 +18,7 @@ public class MainMenuController : MonoBehaviour
     }
     void Start()
     {
+        Time.timeScale = 1;
         if (PlayerPrefs.GetInt("GameCompleted") >= 1) superModeButton.SetActive(true);
         else superModeButton.SetActive(false);
         diffSlider.value = PlayerPrefs.GetInt("Difficulty", 1);

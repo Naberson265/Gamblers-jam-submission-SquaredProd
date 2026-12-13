@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AbilityData
   abilityName: Enemy Morph
   icon: {fileID: 21300000, guid: e40ce899dce1f954e8ac3894c858e89f, type: 3}
-  abilityDesc: Transform all enemies in a set range into healing items! Press Ctrl
-    + R to use.
+  abilityDesc: Transform all enemies in a set range into health! Press Ctrl + R to
+    use.
   combinationButtons:
   - Move3
   - MoveCombo2

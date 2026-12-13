@@ -7,6 +7,7 @@ public class AbilityManagement : MonoBehaviour
     public static AbilityManagement abilityMan { get; private set; }
     public List<AbilityData> allAbilities;
     public List<bool> abilitiesUnlocked;
+    public bool superMode;
     void Awake()
     {
         abilityMan = this;
@@ -22,6 +23,7 @@ public class AbilityManagement : MonoBehaviour
             {
                 abilitiesUnlocked[i] = true;
             }
+            superMode = true;
         }
         // Makes sure next time if you dont click the super mode it plays normally
         PlayerPrefs.SetInt("SuperMode", 0);

@@ -12,10 +12,15 @@ public class SettingsMenu : MonoBehaviour
         volumeSlider.value = PlayerPrefs.GetFloat("MasterVolume", 1f);
         AudioListener.volume = PlayerPrefs.GetFloat("MasterVolume", 1f);
         volumeSlider.onValueChanged.AddListener(SetVolume);
-        bool isVSyncOn = PlayerPrefs.GetInt("VSync", 1) == 1;
-        QualitySettings.vSyncCount = PlayerPrefs.GetInt("VSync", 1);
-        vsyncToggle.isOn = isVSyncOn;
-        vsyncToggle.onValueChanged.AddListener(SetVSync);
+        #if UNITY_WEBGL && !UNITY_EDITOR
+            QualitySettings.vSyncCount = 1;
+            if (vsyncToggle != null) vsyncToggle.gameObject.SetActive(false);
+        #else
+            bool isVSyncOn = PlayerPrefs.GetInt("VSync", 1) == 1;
+            QualitySettings.vSyncCount = isVSyncOn ? 1 : 0;
+            vsyncToggle.isOn = isVSyncOn;
+            vsyncToggle.onValueChanged.AddListener(SetVSync);
+        #endif
     }
     public void SetVolume(float newVolume)
     {

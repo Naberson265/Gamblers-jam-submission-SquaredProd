@@ -71,7 +71,8 @@ public class PlayerController : MonoBehaviour
         lastCheckpoint = transform.position;
     }
     void FixedUpdate()
-    {
+    {  
+        if (AbilityManagement.abilityMan.superMode) currentMP = 100;
         healthSlider.value = currentHP;
         healthText.text = $"{Mathf.RoundToInt(currentHP)} HEALTH";
         MPSlider.value = currentMP;

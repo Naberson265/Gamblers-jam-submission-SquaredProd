@@ -407,6 +407,7 @@ MonoBehaviour:
     MP.
   - Have fun with the new mode! And try hard difficulty for a bigger challenge if
     you haven't already!
+  nextScene: TitleScreen
 --- !u!1 &115169803
 GameObject:
   m_ObjectHideFlags: 0
