@@ -165,6 +165,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DamagePlayerTrigger
   damageDeal: 5
   bump: 1
+  canShield: 1
 --- !u!50 &6599192696457234241
 Rigidbody2D:
   serializedVersion: 5
@@ -268,7 +269,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: f5fd9288374ce544a8041d41b07e2f38, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 1
+  m_Volume: 0.601
   m_Pitch: 1
   Loop: 1
   Mute: 0

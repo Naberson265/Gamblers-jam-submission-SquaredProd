@@ -10,11 +10,20 @@ public class DamageEnemyTrigger : MonoBehaviour
     {
         if (other.tag == "Enemy")
         {
+            float dmgMult = 1;
+            if (PlayerPrefs.GetInt("Difficulty") == 0)
+            {
+                dmgMult = 1.5f;
+            }
+            if (PlayerPrefs.GetInt("Difficulty") == 2)
+            {
+                dmgMult = 0.7f;
+            }
             EnemyBase enemyTarget = other.gameObject.GetComponent<EnemyBase>();
             if (bump)
-                enemyTarget.TakeHit(damageDeal, transform.position);
+                enemyTarget.TakeHit(damageDeal * dmgMult, transform.position);
             else
-                enemyTarget.TakeHit(damageDeal);
+                enemyTarget.TakeHit(damageDeal * dmgMult);
         }
     }
 }

@@ -31,16 +31,21 @@ public class WheelScreen : MonoBehaviour
     IEnumerator WheelSpin()
     {
         // Animation
-        List<int> lockedResults = new List<int>();
+        List<int> possibleResults = new List<int>();
         for (int i = 0; i < AbilityManagement.abilityMan.allAbilities.Count; i++)
         {
-            if (AbilityManagement.abilityMan.UnlockCheck(i))
+            if (!AbilityManagement.abilityMan.UnlockCheck(i))
             {
-                lockedResults.Add(i);
+                possibleResults.Add(i);
             }
         }
         float startZ = coreSpinner.transform.localEulerAngles.z;
-        int sectionIndex = lockedResults[Random.Range(0, lockedResults.Count)];
+        int sectionIndex = possibleResults[Random.Range(0, possibleResults.Count)];
+        if (AbilityManagement.abilityMan.TotalAbilitiesUnlocked() == 10 && !AbilityManagement.abilityMan.UnlockCheck(11))
+        {
+            // Guarantees that by the final boss you have regen unlocked
+            sectionIndex = 11;
+        }
         float targetNormalizedZ = Mathf.Repeat(((sectionIndex * 18f) + 9f + Random.Range(-6f, 6f)), 360f);
         int extraSpins = Random.Range(5, 8);
         float totalRotation = (360f * extraSpins) + Mathf.Repeat(targetNormalizedZ - startZ, 360f);

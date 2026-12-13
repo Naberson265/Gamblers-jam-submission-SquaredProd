@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Ability 19
   m_EditorClassIdentifier: Assembly-CSharp::AbilityData
   abilityName: Super Speed
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: bf85b1b315990664e9485e0ea280a6f8, type: 3}
   abilityDesc: Sprint around at 1.5x the speed for 10 seconds, and supercharge your
     dashes (if unlocked)! Press Alt + X to use.
   combinationButtons:

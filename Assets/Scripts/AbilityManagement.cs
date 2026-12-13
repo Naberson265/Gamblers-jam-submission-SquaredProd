@@ -13,28 +13,45 @@ public class AbilityManagement : MonoBehaviour
     }
     void Start()
     {
-        // If an ability was unlocked and saved as a pref, re-unlock it now
         abilitiesUnlocked = new List<bool>(new bool[allAbilities.Count]);
-        for (int i = 0; i < allAbilities.Count; i++)
+        // If game was beaten, the extra mode is unlocked which allows all moves at once right
+        // from the start
+        if (PlayerPrefs.GetInt("GameCompleted") >= 1 && PlayerPrefs.GetInt("SuperMode") == 1)
         {
-            abilitiesUnlocked[i] = PlayerPrefs.GetInt($"MoveUnlocked{i}", 0) == 1;
+            for (int i = 0; i < allAbilities.Count; i++)
+            {
+                abilitiesUnlocked[i] = true;
+            }
         }
+        // Makes sure next time if you dont click the super mode it plays normally
+        PlayerPrefs.SetInt("SuperMode", 0);
+        // defaults
+        abilitiesUnlocked[0] = true;
+        abilitiesUnlocked[1] = true;
         print($"all moves loaded");
     }
     void Update()
     {
-        
+    }
+    public int TotalAbilitiesUnlocked()
+    {
+        int unlockedChecked = 0;
+        for (int i = 0; i < allAbilities.Count; i++)
+        {
+            if (abilitiesUnlocked[i])
+            {
+                unlockedChecked++;
+            }
+        }
+        return unlockedChecked;
     }
     public bool UnlockCheck(int abilityID)
     {
-        // return abilitiesUnlocked[abilityID];
-        return true;
-        // test
+        return abilitiesUnlocked[abilityID];
     }
     public void UnlockAbility(int abilityID)
     {
         abilitiesUnlocked[abilityID] = true;
-        PlayerPrefs.SetInt($"MoveUnlocked{abilityID}", 1);
         print($"move {abilityID}unlocked");
     }
 }

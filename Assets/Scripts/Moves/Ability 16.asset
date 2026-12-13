@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Ability 16
   m_EditorClassIdentifier: Assembly-CSharp::AbilityData
   abilityName: Invincibility
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 97c1ce9650db3a244a1a8e5614995c47, type: 3}
   abilityDesc: Be completely invulnerable to any attacks for 10 seconds! Press Alt
     + Q to use.
   combinationButtons:

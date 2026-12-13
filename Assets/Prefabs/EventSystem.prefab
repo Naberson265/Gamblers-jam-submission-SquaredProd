@@ -65,7 +65,7 @@ GameObject:
   - component: {fileID: 8592213622051725690}
   m_Layer: 0
   m_Name: EventSystem
-  m_TagString: Untagged
+  m_TagString: GameController
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -137,7 +137,20 @@ MonoBehaviour:
   wheelScreen: {fileID: 0}
   paused: 0
   inWheel: 0
-  aud: {fileID: 0}
+  rushMusic: 0
+  aud: {fileID: 8592213622051725690}
+  rushSong: {fileID: 8300000, guid: e1ddd619fa4dae94faca9a0b90565e03, type: 3}
+  bossSongStart: {fileID: 8300000, guid: d3b83f068b6dacf49a60089a165c8808, type: 3}
+  bossSongLoop: {fileID: 8300000, guid: e742b5e8873bd0e46be1c5232ae525d1, type: 3}
+  mainSongs:
+  - {fileID: 8300000, guid: 553e7203d7381b74fb272a701fd602fc, type: 3}
+  - {fileID: 8300000, guid: 553e7203d7381b74fb272a701fd602fc, type: 3}
+  - {fileID: 8300000, guid: 606995812df52074c9ed9e7593e83035, type: 3}
+  currentSong: 0
+  guideText: {fileID: 0}
+  guideTextAnimator: {fileID: 0}
+  tinter1: {fileID: 0}
+  tinter2: {fileID: 0}
 --- !u!114 &1106650527917739533
 MonoBehaviour:
   m_ObjectHideFlags: 0

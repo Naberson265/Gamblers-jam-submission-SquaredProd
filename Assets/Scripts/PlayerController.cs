@@ -12,7 +12,7 @@ public class PlayerController : MonoBehaviour
     private float invincibilityTime = 0;
     private Vector3 lastPosition;
     public bool dead, frozen;
-    public float currentHP, currentMP;
+    public float currentHP, currentMP, totalMPGain;
     public float maxHP = 100;
     public Slider healthSlider;
     public TMP_Text healthText;
@@ -20,6 +20,8 @@ public class PlayerController : MonoBehaviour
     public Slider MPSlider;
     public TMP_Text MPText;
     public Animator slideMPAnimator;
+    public Vector3 lastCheckpoint;
+    private float nextMPSpin = 20f;
 
     [Header("Movement")]
     [SerializeField] private float moveSpeed = 5f;
@@ -32,6 +34,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private Animator playerAnimator;
     [SerializeField] private Animator shieldAnim;
     private Vector2 lastMoveDirection = Vector2.down;
+    public GameObject pSprite;
     // public List<SpeedMultiplier> speedMults = new List<SpeedMultiplier>();
 
     [Header("Sound")]
@@ -43,12 +46,14 @@ public class PlayerController : MonoBehaviour
     public List<float> abilityCooldowns;
     public float globalCooldown = 1f;
     public GameObject[] attackHitboxes; // 0=Sword Slash, 1=Shield Sprite, 2=Shield Ram
-    public bool isShielding;
+    public bool isShielding, fielded;
     public float deflectTime, enrageTime, immunePlusTime, lifeStealTime, speedTime;
     public float dashMult = 3f;
     private float dashTime = 0f;
     private Vector2 dashDirection;
-    public GameObject dashDust;
+    // all ability objects
+    public GameObject dashDust, flameH, flameV, electroBall, overcharge, boomerang,
+    forcefieldObj, aquaCircleShot,hook, bomb, windBall, eneMorphTrigger;
     public float ramSpeed = 16f;
     public float ramDuration = 2f;
     public float ramTurnSpeed = 1f;
@@ -63,13 +68,14 @@ public class PlayerController : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         aud = GetComponent<AudioSource>();
         healthSlider.maxValue = maxHP;
+        lastCheckpoint = transform.position;
     }
     void FixedUpdate()
     {
         healthSlider.value = currentHP;
-        healthText.text = $"{currentHP} HEALTH";
+        healthText.text = $"{Mathf.RoundToInt(currentHP)} HEALTH";
         MPSlider.value = currentMP;
-        MPText.text = $"{currentMP} MANA";
+        MPText.text = $"{Mathf.RoundToInt(currentMP)} MANA";
         if (dead)
         {
             return;
@@ -140,7 +146,7 @@ public class PlayerController : MonoBehaviour
             float currentBoost = Mathf.Lerp(dashMult, 1f, t);
             targetVelocity *= currentBoost;
         }
-        if (isShielding) targetVelocity *= 0.5f;
+        if (isShielding) targetVelocity *= 0.35f;
         float currentAccel = dashTime > 0f ? acceleration * dashMult : acceleration;
         float rate = inputDir.sqrMagnitude > 0.01f ? currentAccel : deceleration;
         rb.linearVelocity = Vector2.MoveTowards(rb.linearVelocity, targetVelocity, rate * Time.fixedDeltaTime);
@@ -151,6 +157,8 @@ public class PlayerController : MonoBehaviour
     }
     private void Update()
     {
+        if (GameController.gameController.bossMode) currentMP += Time.deltaTime * 5f;
+        if (currentMP > 100) currentMP = 100;
         if (dead)
         {
             return;
@@ -207,13 +215,22 @@ public class PlayerController : MonoBehaviour
             {
                 if (Input.GetButton("MoveCombo1") && abm.UnlockCheck(5))
                 {
-                    // Ability 5
-
+                    if (MPChange(-20))
+                    {
+                        GameObject newElectroBall = Instantiate(electroBall, transform.position, transform.rotation);
+                        newElectroBall.GetComponent<FishShot>().moveDirection = lastMoveDirection;
+                    }
                 }
                 else if (Input.GetButton("MoveCombo2") && abm.UnlockCheck(10))
                 {
                     // Ability 10
-
+                    if (MPChange(-30))
+                    {
+                        Instantiate(aquaCircleShot, transform.position + new Vector3(0, 0.2f, 0), transform.rotation);
+                        Instantiate(aquaCircleShot, transform.position + new Vector3(0, -0.2f, 0), transform.rotation);
+                        Instantiate(aquaCircleShot, transform.position + new Vector3(0.2f, 0, 0), transform.rotation);
+                        Instantiate(aquaCircleShot, transform.position + new Vector3(-0.2f, 0, 0), transform.rotation);
+                    }
                 }
                 else if (Input.GetButton("MoveCombo3") && abm.UnlockCheck(15))
                 {
@@ -236,7 +253,11 @@ public class PlayerController : MonoBehaviour
             {
                 if (Input.GetButton("MoveCombo1") && abm.UnlockCheck(6))
                 {
-                    // Ability 6
+                    if (MPChange(-35))
+                    {
+                        Instantiate(forcefieldObj, transform.position, transform.rotation);
+                        aud.PlayOneShot(swordSFX);
+                    }
                 }
                 else if (Input.GetButton("MoveCombo2") && abm.UnlockCheck(11))
                 {
@@ -270,10 +291,13 @@ public class PlayerController : MonoBehaviour
                 if (Input.GetButton("MoveCombo1") && abm.UnlockCheck(7))
                 {
                     // Ability 7
+                    GameObject newOvercharge = Instantiate(overcharge, transform.position - new Vector3(0, 0.5f, 0), transform.rotation);
+                    Destroy(newOvercharge, 1);
                 }
                 else if (Input.GetButton("MoveCombo2") && abm.UnlockCheck(12))
                 {
                     // Ability 12
+                    Instantiate(eneMorphTrigger, transform.position, transform.rotation);
                 }
                 else if (Input.GetButton("MoveCombo3") && abm.UnlockCheck(17))
                 {
@@ -287,6 +311,7 @@ public class PlayerController : MonoBehaviour
                 else if (abm.UnlockCheck(2))
                 {
                     // Ability 2
+                    Instantiate(bomb, transform.position, transform.rotation);
                 }
             }
             #endregion
@@ -296,10 +321,21 @@ public class PlayerController : MonoBehaviour
                 if (Input.GetButton("MoveCombo1") && abm.UnlockCheck(8))
                 {
                     // Ability 8
+                    Instantiate(hook, transform.position, transform.rotation);
                 }
                 else if (Input.GetButton("MoveCombo2") && abm.UnlockCheck(13))
                 {
                     // Ability 13
+                    Instantiate(dashDust, transform.position, transform.rotation);
+                    aud.PlayOneShot(swordSFX);
+                    Instantiate(windBall, transform.position + new Vector3(0, 0.2f, 0), transform.rotation);
+                    Instantiate(windBall, transform.position + new Vector3(0, -0.2f, 0), transform.rotation);
+                    Instantiate(windBall, transform.position + new Vector3(0.2f, 0, 0), transform.rotation);
+                    Instantiate(windBall, transform.position + new Vector3(-0.2f, 0, 0), transform.rotation);
+                    Instantiate(windBall, transform.position + new Vector3(0.2f, 0.2f, 0), transform.rotation);
+                    Instantiate(windBall, transform.position + new Vector3(0.2f, -0.2f, 0), transform.rotation);
+                    Instantiate(windBall, transform.position + new Vector3(-0.2f, 0.2f, 0), transform.rotation);
+                    Instantiate(windBall, transform.position + new Vector3(-0.2f, -0.2f, 0), transform.rotation);
                 }
                 else if (Input.GetButton("MoveCombo3") && abm.UnlockCheck(18))
                 {
@@ -313,6 +349,8 @@ public class PlayerController : MonoBehaviour
                 else if (abm.UnlockCheck(3))
                 {
                     // Ability 3
+                    Instantiate(boomerang, transform.position, transform.rotation);
+                    aud.PlayOneShot(bumpSound);
                 }
             }
             #endregion
@@ -334,6 +372,13 @@ public class PlayerController : MonoBehaviour
                 else if (Input.GetButton("MoveCombo2") && abm.UnlockCheck(14))
                 {
                     // Ability 14
+                    aud.PlayOneShot(swordSFX);
+                    GameObject newFlame;
+                    if (Mathf.Abs(lastMoveDirection.x) > Mathf.Abs(lastMoveDirection.y))
+                        newFlame = Instantiate(flameV, transform.position + new Vector3(Mathf.Sign(lastMoveDirection.x), 0, 0), transform.rotation);
+                    else
+                        newFlame = Instantiate(flameH, transform.position + new Vector3(0, Mathf.Sign(lastMoveDirection.y), 0), transform.rotation);
+                    Destroy(newFlame, 1.2f);
                 }
                 else if (Input.GetButton("MoveCombo3") && abm.UnlockCheck(19))
                 {
@@ -375,21 +420,24 @@ public class PlayerController : MonoBehaviour
         attackHitboxes[0].SetActive(true);
         globalCooldown = 0.15f;
         playerAnimator.SetTrigger("Punch");
+        aud.PlayOneShot(swordSFX);
         yield return new WaitForSeconds(0.1f);
         attackHitboxes[0].SetActive(false);
-        aud.PlayOneShot(swordSFX);
         yield break;
     }
     public bool TakeHit(float damage, bool canShield)
     {
-        if ((invincibilityTime <= 0 || damage <= 0) && immunePlusTime <= 0)
+        if ((invincibilityTime <= 0 || damage <= 0) && immunePlusTime <= 0 && !fielded)
         {
             if (!isShielding || !canShield)
             {
                 if (damage < 0)
                     slideAnimator.SetTrigger("Heal");
                 if (damage >= 0)
+                {
                     slideAnimator.SetTrigger("Hit");
+                    aud.PlayOneShot(bumpSound);
+                }
                 currentHP -= damage;
                 if (currentHP < 0)
                 {
@@ -404,6 +452,33 @@ public class PlayerController : MonoBehaviour
             }
             else
             {
+                // Shield will negate most damage
+                float dmgMult = 0.2f;
+                if (PlayerPrefs.GetInt("Difficulty") == 0)
+                {
+                    return true;
+                }
+                if (PlayerPrefs.GetInt("Difficulty") == 2)
+                {
+                    dmgMult = 0.5f;
+                }
+                if (damage < 0)
+                    slideAnimator.SetTrigger("Heal");
+                if (damage >= 0)
+                {
+                    slideAnimator.SetTrigger("Hit");
+                    aud.PlayOneShot(bumpSound);
+                }
+                currentHP -= damage * dmgMult;
+                if (currentHP < 0)
+                {
+                    currentHP = 0;
+                    Die();
+                }
+                if (currentHP > 100)
+                {
+                    currentHP = 100;
+                }
                 invincibilityTime = 0.2f;
             }
             return true;
@@ -415,7 +490,7 @@ public class PlayerController : MonoBehaviour
     }
     public bool TakeHit(float damage, bool canShield, Vector2 bumpLocation)
     {
-        if ((invincibilityTime <= 0 || damage <= 0) && immunePlusTime <= 0)
+        if ((invincibilityTime <= 0 || damage <= 0) && immunePlusTime <= 0 && !fielded)
         {
             if (!isShielding || !canShield)
             {
@@ -429,14 +504,38 @@ public class PlayerController : MonoBehaviour
                     currentHP = 0;
                     Die();
                 }
-                invincibilityTime = 1f;
                 if (currentHP > 100)
                 {
                     currentHP = 100;
                 }
+                invincibilityTime = 1f;
             }
             else
             {
+                // Shield will negate most damage
+                float dmgMult = 0.2f;
+                if (PlayerPrefs.GetInt("Difficulty") == 0)
+                {
+                    return true;
+                }
+                if (PlayerPrefs.GetInt("Difficulty") == 2)
+                {
+                    dmgMult = 0.5f;
+                }
+                if (damage < 0)
+                    slideAnimator.SetTrigger("Heal");
+                if (damage >= 0)
+                    slideAnimator.SetTrigger("Hit");
+                currentHP -= damage * dmgMult;
+                if (currentHP < 0)
+                {
+                    currentHP = 0;
+                    Die();
+                }
+                if (currentHP > 100)
+                {
+                    currentHP = 100;
+                }
                 invincibilityTime = 0.2f;
             }
             if (bumpLocation != Vector2.positiveInfinity)
@@ -460,8 +559,19 @@ public class PlayerController : MonoBehaviour
         }
         if (addedMP < 0)
             slideMPAnimator.SetTrigger("Hit");
-        if (addedMP >= 0)
+        else if (addedMP >= 0)
+        {
             slideMPAnimator.SetTrigger("Heal");
+            totalMPGain += addedMP;
+            if (totalMPGain >= nextMPSpin)
+            {
+                GameController.gameController.OpenWheelScreen();
+                if (nextMPSpin == 20f) nextMPSpin = 50f;
+                else if (nextMPSpin == 50f) nextMPSpin = 100f;
+                else if (nextMPSpin == 100f) nextMPSpin = 200f;
+                else nextMPSpin += 125f;
+            }
+        }
         currentMP += addedMP;
         if (currentMP > 100)
         {
@@ -477,12 +587,26 @@ public class PlayerController : MonoBehaviour
             playerAnimator.SetFloat("MotionX", 0);
             playerAnimator.SetFloat("MotionY", 0);
             dead = true;
-            GameController.gameController.GameEnd();
+            frozen = true;
             StartCoroutine(DieRoutine());
         }
     }
     private IEnumerator DieRoutine()
     {
+        yield return new WaitForSecondsRealtime(1f);
+        Instantiate(dashDust, transform.position, transform.rotation);
+        pSprite.SetActive(false);
+        // Poof!
+        yield return new WaitForSecondsRealtime(0.5f);
+        transform.position = lastCheckpoint;
+        TakeHit(-maxHP * 2f, false); // set health to max
+        MPChange(-currentMP); // set MP to 0
+        yield return new WaitForSecondsRealtime(1f);
+        Instantiate(dashDust, transform.position, transform.rotation);
+        pSprite.SetActive(true);
+        rb.simulated = true;
+        dead = false;
+        frozen = false;
         yield break;
     }
     private void OnCollisionEnter2D(Collision2D collision)

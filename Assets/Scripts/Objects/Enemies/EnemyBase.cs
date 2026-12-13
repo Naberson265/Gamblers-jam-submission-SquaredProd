@@ -118,4 +118,14 @@ public class EnemyBase : MonoBehaviour
         gameObject.SetActive(false);
         yield break;
     }
+    protected virtual void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.tag == "EnemyMorpher")
+        {
+            rb.simulated = false;
+            dead = true;
+            PlayerController.playerController.TakeHit(-2.5f, false);
+            StartCoroutine(DieRoutine());
+        }
+    }
 }

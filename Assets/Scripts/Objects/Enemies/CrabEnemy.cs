@@ -10,7 +10,6 @@ public class CrabEnemy : EnemyBase
     public Animator enemyAnim;
     public float moveSpeed = 1f;
     public float autoDistance = 3f;
-    public AudioClip stepsSound;
     public Transform[] targets;
     public int currentTarget;
 
@@ -18,13 +17,6 @@ public class CrabEnemy : EnemyBase
     {
         base.Awake();
         if (targets == null || targets.Length == 0) CreateDefaultTargets();
-        StartCoroutine(WaitRandomSteps());
-    }
-    protected IEnumerator WaitRandomSteps()
-    {
-        yield return new WaitForSeconds(Random.Range(0f, 0.5f));
-        aud.clip = stepsSound;
-        aud.Play();
     }
     private void CreateDefaultTargets()
     {

@@ -7,12 +7,14 @@ public class FishShot : MonoBehaviour
     public GameObject deathDust;
     public float duration = 2f;
     public Vector2 moveDirection;
+    public bool enemyBall = true;
+    public bool destroyOnHit = true;
 
     void Start()
     {
         targetPos = PlayerController.playerController.transform.position;
         Destroy(gameObject, duration);
-        moveDirection = (targetPos - (Vector2)transform.position).normalized;
+        if (enemyBall) moveDirection = (targetPos - (Vector2)transform.position).normalized;
     }
     void Update()
     {
@@ -20,7 +22,7 @@ public class FishShot : MonoBehaviour
     }
     void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.CompareTag("Player"))
+        if (other.CompareTag("Player") && destroyOnHit)
         {
             Instantiate(deathDust, transform.position, transform.rotation);
             Destroy(gameObject, 0.02f);

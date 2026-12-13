@@ -13,6 +13,8 @@ public class CameraController : MonoBehaviour
     private CameraMode cameraMode = CameraMode.Player;
     private Camera cam;
     private Vector2 destination;
+    public bool bossMode;
+
     void Start()
     {
         destination = PlayerController.playerController.transform.position + Vector3.up * 0.6f;
@@ -36,7 +38,8 @@ public class CameraController : MonoBehaviour
             default:
                 break;
         }
-        
+        if (bossMode)
+            destination = new Vector3(-131,170,-2);
     }
     private void FixedUpdate()
     {
