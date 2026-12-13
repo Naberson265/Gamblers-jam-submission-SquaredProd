@@ -423,7 +423,7 @@ public class PlayerController : MonoBehaviour
     } */
     IEnumerator PunchRoutine()
     {
-        attackHitboxes[0].transform.localPosition = lastMoveDirection * 0.75f;
+        attackHitboxes[0].transform.localPosition = lastMoveDirection * 0.5f;
         attackHitboxes[0].SetActive(true);
         globalCooldown = 0.15f;
         playerAnimator.SetTrigger("Punch");
