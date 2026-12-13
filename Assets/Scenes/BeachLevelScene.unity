@@ -4856,14 +4856,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7385526245211005470, guid: c7b57649cc3a9544cb3df965ed98fa50, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 7385526245211005470, guid: c7b57649cc3a9544cb3df965ed98fa50, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -1
-      objectReference: {fileID: 0}
     - target: {fileID: 8336693253144209863, guid: c7b57649cc3a9544cb3df965ed98fa50, type: 3}
       propertyPath: m_Name
       value: PalmTree (123)
@@ -1386039,7 +1386031,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1330895856863518886, guid: 4d87b1ee5fb6d8d43b62ecff456422cf, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1856695021769749727, guid: 4d87b1ee5fb6d8d43b62ecff456422cf, type: 3}
       propertyPath: m_Radius
@@ -1386413,6 +1386405,10 @@ PrefabInstance:
     - target: {fileID: 6412286888018976724, guid: e0bbd96b14c1d9f44825ef555a68a3f7, type: 3}
       propertyPath: m_Name
       value: EventSystem
+      objectReference: {fileID: 0}
+    - target: {fileID: 8592213622051725690, guid: e0bbd96b14c1d9f44825ef555a68a3f7, type: 3}
+      propertyPath: Priority
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
