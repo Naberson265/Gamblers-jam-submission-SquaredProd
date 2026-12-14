@@ -254,6 +254,8 @@ public class FinalBoss : EnemyBase
         GameController.gameController.bossDefeated = true;
         PlayerPrefs.SetInt("GameCompleted", PlayerPrefs.GetInt("GameCompleted") + 1);
         PlayerPrefs.Save();
+        // he supposed to disappear on kill
+        transform.position += new Vector3(10000, 1000, 0);
         yield return new WaitForSeconds(2f);
         SceneManager.LoadScene("Ending");
         gameObject.SetActive(false);

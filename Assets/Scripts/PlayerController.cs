@@ -301,7 +301,10 @@ public class PlayerController : MonoBehaviour
                 else if (Input.GetButton("MoveCombo2") && abm.UnlockCheck(12))
                 {
                     // Ability 12
-                    Instantiate(eneMorphTrigger, transform.position, transform.rotation);
+                    if (MPChange(-35))
+                    {
+                        Instantiate(eneMorphTrigger, transform.position, transform.rotation);
+                    }
                 }
                 else if (Input.GetButton("MoveCombo3") && abm.UnlockCheck(17))
                 {
@@ -331,16 +334,19 @@ public class PlayerController : MonoBehaviour
                 else if (Input.GetButton("MoveCombo2") && abm.UnlockCheck(13))
                 {
                     // Ability 13
-                    Instantiate(dashDust, transform.position, transform.rotation);
-                    aud.PlayOneShot(swordSFX);
-                    Instantiate(windBall, transform.position + new Vector3(0, 0.2f, 0), transform.rotation);
-                    Instantiate(windBall, transform.position + new Vector3(0, -0.2f, 0), transform.rotation);
-                    Instantiate(windBall, transform.position + new Vector3(0.2f, 0, 0), transform.rotation);
-                    Instantiate(windBall, transform.position + new Vector3(-0.2f, 0, 0), transform.rotation);
-                    Instantiate(windBall, transform.position + new Vector3(0.2f, 0.2f, 0), transform.rotation);
-                    Instantiate(windBall, transform.position + new Vector3(0.2f, -0.2f, 0), transform.rotation);
-                    Instantiate(windBall, transform.position + new Vector3(-0.2f, 0.2f, 0), transform.rotation);
-                    Instantiate(windBall, transform.position + new Vector3(-0.2f, -0.2f, 0), transform.rotation);
+                    if (MPChange(-15))
+                    {
+                        Instantiate(dashDust, transform.position, transform.rotation);
+                        aud.PlayOneShot(swordSFX);
+                        Instantiate(windBall, transform.position + new Vector3(0, 0.2f, 0), transform.rotation);
+                        Instantiate(windBall, transform.position + new Vector3(0, -0.2f, 0), transform.rotation);
+                        Instantiate(windBall, transform.position + new Vector3(0.2f, 0, 0), transform.rotation);
+                        Instantiate(windBall, transform.position + new Vector3(-0.2f, 0, 0), transform.rotation);
+                        Instantiate(windBall, transform.position + new Vector3(0.2f, 0.2f, 0), transform.rotation);
+                        Instantiate(windBall, transform.position + new Vector3(0.2f, -0.2f, 0), transform.rotation);
+                        Instantiate(windBall, transform.position + new Vector3(-0.2f, 0.2f, 0), transform.rotation);
+                        Instantiate(windBall, transform.position + new Vector3(-0.2f, -0.2f, 0), transform.rotation);
+                    }
                 }
                 else if (Input.GetButton("MoveCombo3") && abm.UnlockCheck(18))
                 {
@@ -380,13 +386,16 @@ public class PlayerController : MonoBehaviour
                 else if (Input.GetButton("MoveCombo2") && abm.UnlockCheck(14))
                 {
                     // Ability 14
-                    aud.PlayOneShot(swordSFX);
-                    GameObject newFlame;
-                    if (Mathf.Abs(lastMoveDirection.x) > Mathf.Abs(lastMoveDirection.y))
-                        newFlame = Instantiate(flameV, transform.position + new Vector3(Mathf.Sign(lastMoveDirection.x), 0, 0), transform.rotation);
-                    else
-                        newFlame = Instantiate(flameH, transform.position + new Vector3(0, Mathf.Sign(lastMoveDirection.y), 0), transform.rotation);
-                    Destroy(newFlame, 1.2f);
+                    if (MPChange(-20))
+                    {
+                        aud.PlayOneShot(swordSFX);
+                        GameObject newFlame;
+                        if (Mathf.Abs(lastMoveDirection.x) > Mathf.Abs(lastMoveDirection.y))
+                            newFlame = Instantiate(flameV, transform.position + new Vector3(Mathf.Sign(lastMoveDirection.x), 0, 0), transform.rotation);
+                        else
+                            newFlame = Instantiate(flameH, transform.position + new Vector3(0, Mathf.Sign(lastMoveDirection.y), 0), transform.rotation);
+                        Destroy(newFlame, 1.2f);
+                    }
                 }
                 else if (Input.GetButton("MoveCombo3") && abm.UnlockCheck(19))
                 {
@@ -435,7 +444,7 @@ public class PlayerController : MonoBehaviour
     }
     public bool TakeHit(float damage, bool canShield)
     {
-        if ((invincibilityTime <= 0 || damage <= 0) && immunePlusTime <= 0 && !fielded)
+        if ((invincibilityTime <= 0 || damage <= 0))
         {
             if (!isShielding || !canShield)
             {
@@ -443,6 +452,7 @@ public class PlayerController : MonoBehaviour
                     slideAnimator.SetTrigger("Heal");
                 if (damage >= 0)
                 {
+                    if (immunePlusTime > 0 || fielded) return true;
                     slideAnimator.SetTrigger("Hit");
                     aud.PlayOneShot(bumpSound);
                 }
@@ -474,6 +484,7 @@ public class PlayerController : MonoBehaviour
                     slideAnimator.SetTrigger("Heal");
                 if (damage >= 0)
                 {
+                    if (immunePlusTime > 0 || fielded) return true;
                     slideAnimator.SetTrigger("Hit");
                     aud.PlayOneShot(bumpSound);
                 }
@@ -498,14 +509,17 @@ public class PlayerController : MonoBehaviour
     }
     public bool TakeHit(float damage, bool canShield, Vector2 bumpLocation)
     {
-        if ((invincibilityTime <= 0 || damage <= 0) && immunePlusTime <= 0 && !fielded)
+        if ((invincibilityTime <= 0 || damage <= 0))
         {
             if (!isShielding || !canShield)
             {
                 if (damage < 0)
                     slideAnimator.SetTrigger("Heal");
                 if (damage >= 0)
+                {
+                    if (immunePlusTime > 0 || fielded) return true;
                     slideAnimator.SetTrigger("Hit");
+                }
                 currentHP -= damage;
                 if (currentHP < 0)
                 {
@@ -533,7 +547,10 @@ public class PlayerController : MonoBehaviour
                 if (damage < 0)
                     slideAnimator.SetTrigger("Heal");
                 if (damage >= 0)
+                {
+                    if (immunePlusTime > 0 || fielded) return true;
                     slideAnimator.SetTrigger("Hit");
+                }
                 currentHP -= damage * dmgMult;
                 if (currentHP < 0)
                 {

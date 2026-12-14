@@ -15,7 +15,7 @@ public class EnemyBase : MonoBehaviour
     public GameObject deathDust;
     public DamagePlayerTrigger linkedDmgTrig;
     public float deathMPDrop;
-    public bool canMorph = true;
+    public bool canMorph = true, canBeBumped = true;
 
     [Header("Movement")]
     public float bumpTime = 0;
@@ -40,7 +40,7 @@ public class EnemyBase : MonoBehaviour
         {
             return;
         }
-        if (bumpTime > 0)
+        if (bumpTime > 0 && canBeBumped)
         {
             Vector2 direction = (Vector2)transform.position - bumpPosition;
             rb.linearVelocity = direction.normalized * bumpPower * Mathf.Min(10, 1 / Mathf.Pow(direction.magnitude, 2));
@@ -94,7 +94,7 @@ public class EnemyBase : MonoBehaviour
                 Die();
             }
             invincibilityTime = 0.4f;
-            if (bumpLocation != Vector2.positiveInfinity)
+            if (bumpLocation != Vector2.positiveInfinity && canBeBumped)
             {
                 bumpTime = 0.2f;
                 bumpPower = 1f;

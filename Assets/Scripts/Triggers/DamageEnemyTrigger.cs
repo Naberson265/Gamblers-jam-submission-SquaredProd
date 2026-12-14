@@ -19,6 +19,14 @@ public class DamageEnemyTrigger : MonoBehaviour
             {
                 dmgMult = 0.7f;
             }
+            if (PlayerController.playerController.enrageTime > 0f)
+            {
+                dmgMult *= 1.3f;
+            }
+            if (PlayerController.playerController.lifeStealTime > 0f)
+            {
+                PlayerController.playerController.TakeHit(damageDeal * 0.35f, false);
+            }
             EnemyBase enemyTarget = other.gameObject.GetComponent<EnemyBase>();
             if (bump)
                 enemyTarget.TakeHit(damageDeal * dmgMult, transform.position);

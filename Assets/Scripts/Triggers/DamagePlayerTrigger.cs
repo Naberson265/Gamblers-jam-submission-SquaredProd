@@ -19,6 +19,12 @@ public class DamagePlayerTrigger : MonoBehaviour
             {
                 dmgMult = 1.5f;
             }
+            if (PlayerController.playerController.deflectTime > 0)
+            {
+                dmgMult *= 0.6f;
+                if (GetComponent<EnemyBase>())
+                    GetComponent<EnemyBase>().TakeHit(damageDeal * 0.3f);
+            }
             if (bump)
                 PlayerController.playerController.TakeHit(damageDeal * dmgMult, canShield, transform.position);
             else
