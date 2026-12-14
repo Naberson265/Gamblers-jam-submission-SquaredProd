@@ -4848,6 +4848,7 @@ GameObject:
   - component: {fileID: 1177004714578684984}
   - component: {fileID: 6097736535559991137}
   - component: {fileID: 7600944854361482302}
+  - component: {fileID: 6603842068663674660}
   m_Layer: 0
   m_Name: BombEvil
   m_TagString: Untagged
@@ -4938,6 +4939,20 @@ MonoBehaviour:
   damageDeal: 15
   bump: 1
   canShield: 1
+--- !u!114 &6603842068663674660
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1987977697052198966}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c4568c51958f1c4bb354fa0e8560051, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DamageEnemyTrigger
+  damageDeal: 15
+  bump: 1
 --- !u!1 &4346329568285859762
 GameObject:
   m_ObjectHideFlags: 0

@@ -1172,6 +1172,7 @@ MonoBehaviour:
   linkedDmgTrig: {fileID: 3797082239153362102}
   deathMPDrop: 0
   canMorph: 0
+  canBeBumped: 1
   bumpTime: 0
   bumpSound: {fileID: 8300000, guid: 94e3b7cc13e35084d9a9d3c29dfeff9c, type: 3}
   moveSpeed: 4
@@ -1191,7 +1192,7 @@ MonoBehaviour:
   overcharge: {fileID: 3718831594879371544, guid: b3cf0b90a3036f643ae98f30ad1a0feb, type: 3}
   flameH: {fileID: 1826193400511446418, guid: 5966a27ae2d7aae4b9322c1b69ba2ce1, type: 3}
   flameV: {fileID: 1987977697052198966, guid: 7d0829944557d3345b6da392b00f31eb, type: 3}
-  bombObj: {fileID: 1987977697052198966, guid: f3d7216c1b6aae64a9bd12be942830e6, type: 3}
+  bombObj: {fileID: 1987977697052198966, guid: f1f10e8efe3afa448b94eb093d48ec9e, type: 3}
 --- !u!114 &3797082239153362102
 MonoBehaviour:
   m_ObjectHideFlags: 0
