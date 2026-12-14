@@ -318,7 +318,10 @@ public class PlayerController : MonoBehaviour
                 else if (abm.UnlockCheck(2))
                 {
                     // Ability 2
-                    Instantiate(bomb, transform.position, transform.rotation);
+                    if (MPChange(-20))
+                    {
+                        Instantiate(bomb, transform.position, transform.rotation);
+                    }
                 }
             }
             #endregion
@@ -360,7 +363,7 @@ public class PlayerController : MonoBehaviour
                 else if (abm.UnlockCheck(3))
                 {
                     // Ability 3
-                    if (MPChange(-10))
+                    if (MPChange(-15))
                     {
                         Instantiate(boomerang, transform.position, transform.rotation);
                         aud.PlayOneShot(bumpSound);

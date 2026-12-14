@@ -25,7 +25,7 @@ public class DamageEnemyTrigger : MonoBehaviour
             }
             if (PlayerController.playerController.lifeStealTime > 0f)
             {
-                PlayerController.playerController.TakeHit(damageDeal * 0.35f, false);
+                PlayerController.playerController.TakeHit(damageDeal * -0.35f, false);
             }
             EnemyBase enemyTarget = other.gameObject.GetComponent<EnemyBase>();
             if (bump)

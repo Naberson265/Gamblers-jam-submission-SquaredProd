@@ -9,7 +9,7 @@ public class CheckpointTrigger : MonoBehaviour
         {
             PlayerController.playerController.lastCheckpoint = transform.position;
             // Restore full health
-            PlayerController.playerController.TakeHit(-PlayerController.playerController.currentHP, false);
+            PlayerController.playerController.TakeHit(-100, false);
             Destroy(gameObject);
         }
     }
